@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-look="light"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="nJTgqK1Vprr5DbmlirW1rg==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -1067,7 +1067,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="nJTgqK1Vprr5DbmlirW1rg==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1086,74 +1086,111 @@ if(t.scrollLeft+t.clientWidth>t.scrollWidth-8)t.scrollTo({left:0,behavior:'smoot
 function pick(){q=0;var line=innerHeight*0.4,i=-1;ss.forEach(function(s,k){if(s&&s.getBoundingClientRect().top<=line)i=k});if(i===cur)return;cur=i;ls.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(pick)},{passive:true});addEventListener('resize',pick);pick()})();
 (function(){var cv=document.querySelector('.plane3d'),stage=document.querySelector('.show-stage'),show=document.getElementById('product');if(!cv||!stage||!show||!cv.getContext)return;
-var cx=cv.getContext('2d'),de=document.documentElement,mo=de.classList.contains('motion'),W=0,H=0,dpr=1,FL=1400;
-/* The paper plane: x forward, y up, z across the wings. Two wings, two keel halves, folded from one sheet. */
-var P={n:[1.05,.02,0],lt:[-.6,.12,-.62],rt:[-.6,.12,.62],lr:[-.62,.01,-.04],rr:[-.62,.01,.04],k:[-.56,-.24,0]};
-var FACES=[['n','lr','k',.82],['n','k','rr',.82],['n','lt','lr',1],['n','rr','rt',1]];
-/* The flight, against the laptop: x and y as parts of its width and height from its centre and top, z towards you in px. */
-var K=[[0,0,0,0],[.16,.36,.1,180],[.3,-.05,.22,320],[.44,-.52,.4,60],[.55,-.45,.3,-200],[.66,.46,.28,-200],[.76,.55,.1,80],[.86,.2,-.05,240],[1,-.35,-.8,200]],h1=document.getElementById('hero-title');
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px'}
+var cx=cv.getContext('2d'),de=document.documentElement,mo=de.classList.contains('motion'),W=0,H=0,dpr=1,FL=1400,h1=document.getElementById('hero-title');
+/* A folded paper plane: x forward, y up, z across the wings. A keel under the centre fold, two wings with a slight lift, and an upturned fold at each wing tip. */
+var P={n:[1.08,.03,0],lr:[-.6,.02,-.035],rr:[-.6,.02,.035],k:[-.55,-.26,0],lt:[-.62,.17,-.6],rt:[-.62,.17,.6],lf:[-.36,.14,-.49],rf:[-.36,.14,.49],lw:[-.66,.33,-.62],rw:[-.66,.33,.62]};
+var FACES=[{v:['n','lr','k'],f:.78,t:'keel'},{v:['n','k','rr'],f:.78,t:'keel'},{v:['n','lf','lt','lr'],f:1,t:'wing'},{v:['n','rr','rt','rf'],f:1,t:'wing'},{v:['lf','lw','lt'],f:.9,t:'tip'},{v:['rf','rt','rw'],f:.9,t:'tip'}];
+/* The paper takes a tint from each section it flies through. */
+var WHITE=[255,255,255,0],TEAL=[24,168,184,.3],BLUE=[42,120,240,.26],WARM=[246,170,110,.24],GREEN=[46,168,104,.3],DEMO=[42,107,224,.42];
+var SC={brand:[42,107,224],aurora:[40,190,160],ocean:[30,120,230],sunrise:[245,140,80],dusk:[70,95,170],forest:[40,140,95],sand:[205,165,115],graphite:[95,100,110]};
+var KEYS=null,MAXY=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';KEYS=null}
 function cr(a,b,c,d,t){var t2=t*t,t3=t2*t;return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t2+(3*b-a-3*c+d)*t3)}
-/* At the top it rests beside the headline, then each point is placed against the laptop as it grows and stays pinned. */
-function pts(L){var r=L.r,rg=document.createRange(),h=(rg.selectNodeContents(h1),rg.getBoundingClientRect()),room=W-h.right,rest=room>170?[h.right+Math.min(110,room*.45),h.top+h.height*.22,40]:[W*.8,h.top-Math.max(36,h.height*.25),40];
-return K.map(function(k,i){return i?[r.left+r.width*(.5+k[1]),r.top+r.height*k[2],k[3]]:rest})}
-function key(s,Q){s=Math.max(0,Math.min(1,s));var i=0;while(i<K.length-2&&s>K[i+1][0])i++;var t=(s-K[i][0])/(K[i+1][0]-K[i][0]),a=Q[Math.max(0,i-1)],b=Q[i],c=Q[i+1],d=Q[Math.min(K.length-1,i+2)];
-t=t*t*(3-2*t);return [0,1,2].map(function(j){return cr(a[j],b[j],c[j],d[j],t)})}
-function lap(){var ph=stage.querySelector('.mbp-photo'),el=ph&&ph.offsetWidth?ph:stage.querySelector('.show-frame')||stage;return {el:el,r:el.getBoundingClientRect(),photo:el===ph}}
-function at(s,L){return key(s,L.q||(L.q=pts(L)))}
 function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
 function crs(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function nrm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]}
-function end(){return Math.max(1,show.offsetTop+show.offsetHeight-H*.6)}
-var REST=nrm([-1,-.08,.55]),sNow=0,fw=REST,roll=0,t0=performance.now(),last=t0,trail=[],dark=false,run=false,moved=0;
+function mix(a,b,t){return a+(b-a)*t}
+function q(s){return document.querySelector(s)}
+function top_(el){return el.getBoundingClientRect().top+scrollY}
+function lapEl(){var ph=stage.querySelector('.mbp-photo');return ph&&ph.offsetWidth?ph:stage.querySelector('.show-frame')||stage}
+/* The flight plan: each key tied to something on the page and to the scroll where it happens.
+   It rests beside the headline, circles the laptop, then crosses every section down to the demo form, where it lands. */
+function plan(){var k=[],sh=show.offsetTop+show.offsetHeight,end=Math.max(1,sh-H*.6);MAXY=Math.max(1,de.scrollHeight-H);
+k.push({y:0,m:'rest',c:WHITE});
+[[.16,.36,.1,180],[.3,-.05,.22,320],[.44,-.52,.4,60],[.55,-.45,.3,-200],[.66,.46,.28,-200],[.76,.55,.1,80],[.86,.2,-.05,240]].forEach(function(a){k.push({y:a[0]*end,m:'lap',fx:.5+a[1],fy:a[2],z:a[3],c:WHITE})});
+/* Pinned scenes: timed across the time the section stays pinned, placed against an element inside it. */
+function pin(sec,el,list){var s=q(sec),e=q(el);if(!s||!e)return;var t=top_(s),h=s.offsetHeight;list.forEach(function(a){k.push({y:t+(h-H)*a[0],m:'el',el:e,fx:a[1],fy:a[2],z:a[3],c:a[4]})})}
+/* Ordinary sections: u is how far down the section sits mid-screen; ox is part of the screen width; oy part of its height from there. */
+function sec(sel,list){var s=q(sel);if(!s)return;var t=top_(s),h=s.offsetHeight;list.forEach(function(a){k.push({y:t+h*a[0]-H*.5,m:'vw',el:s,u:a[0],ox:a[1],oy:a[2],z:a[3],c:a[4]})})}
+/* Perched: placed against an element, at the scroll where that element is mid-screen. */
+function perch(sel,list){var e=q(sel);if(!e)return;var t=top_(e),h=e.offsetHeight;list.forEach(function(a){k.push({y:t+h*a[0]-H*.5,m:'el',el:e,fx:a[1],fy:a[2],z:a[3],c:a[4]})})}
+pin('.say','.say-text',[[-.25,1.04,-.35,120,TEAL],[.45,.56,-.2,150,TEAL],[1.05,-.04,1.2,90,TEAL]]);
+pin('.inbox','.phone',[[.25,1.7,-.1,180,WHITE],[.62,.5,.3,50,WHITE],[.98,-.8,.7,160,WHITE]]);
+sec('#features',[[.15,.86,-.3,100,BLUE],[.7,.12,-.22,90,BLUE]]);
+sec('.ppl',[[.3,.9,-.32,110,WARM],[.8,.08,-.1,90,WARM]]);
+perch('.fsplit .ipad',[[0,.92,-.07,70,'brand'],[.8,.95,-.04,50,'brand']]);
+sec('#trust',[[.25,.8,-.3,100,GREEN],[.75,.9,-.3,100,GREEN]]);
+var ff=q('.fform');if(ff){var ft=top_(ff);if(ft+ff.offsetHeight*.2-H*.5<MAXY-60)k.push({y:ft+ff.offsetHeight*.2-H*.5,m:'el',el:ff,fx:.2,fy:-.25,z:90,c:DEMO});var fb=ff.querySelector('button')||ff;k.push({y:MAXY,m:'el',el:fb,fx:.5,fy:-1.6,z:40,c:DEMO})}
+var last=k.pop();k.sort(function(a,b){return a.y-b.y});k=k.filter(function(x){return x.y<MAXY-40});last.y=MAXY;k.push(last);for(var i=1;i<k.length;i++)if(k[i].y<=k[i-1].y)k[i].y=k[i-1].y+1
+KEYS=k}
+function brandC(){var b=q('[data-scene][aria-pressed=true]'),c=b&&SC[b.dataset.scene]||SC.ocean;return [c[0],c[1],c[2],.5]}
+/* Where a key is right now, on screen. */
+function kp(K){if(K.m==='rest'){var rg=document.createRange();rg.selectNodeContents(h1);var h=rg.getBoundingClientRect(),room=W-h.right;return room>170?[h.right+Math.min(110,room*.45),h.top+h.height*.22,40]:[W*.8,h.top-Math.max(36,h.height*.25),40]}
+var r=(K.m==='lap'?lapEl():K.el).getBoundingClientRect();
+if(K.m==='vw')return [W*K.ox,r.top+r.height*K.u+K.oy*H,K.z];
+return [r.left+r.width*K.fx,r.top+r.height*K.fy,K.z]}
+function seg(y){var i=0;while(i<KEYS.length-2&&y>KEYS[i+1].y)i++;var t=(y-KEYS[i].y)/((KEYS[i+1].y-KEYS[i].y)||1);t=Math.max(0,Math.min(1,t));return {i:i,t:t*t*(3-2*t)}}
+function at(y){y=Math.max(0,Math.min(MAXY,y));var s=seg(y),i=s.i,n=KEYS.length,a=kp(KEYS[Math.max(0,i-1)]),b=kp(KEYS[i]),c=kp(KEYS[i+1]),d=kp(KEYS[Math.min(n-1,i+2)]);
+return [0,1,2].map(function(j){return cr(a[j],b[j],c[j],d[j],s.t)})}
+function tint(y){var s=seg(Math.max(0,Math.min(MAXY,y))),A=KEYS[s.i].c,B=KEYS[s.i+1].c;if(A==='brand')A=brandC();if(B==='brand')B=brandC();return [0,1,2,3].map(function(j){return mix(A[j],B[j],s.t)})}
+var REST=nrm([-1,-.08,.55]),yNow=0,fw=REST,roll=0,t0=performance.now(),last=t0,trail=[],dark=false,run=false,moved=0;
 var LIGHT=nrm([-.3,.8,.6]),TC=Math.cos(.42),TS=Math.sin(.42);
 /* Seen a little from above, so the wings read. */
 function tilt(a){return [a[0],a[1]*TC-a[2]*TS,a[1]*TS+a[2]*TC]}
 function proj(p){var k=FL/(FL-p[2]);return [W/2+(p[0]-W/2)*k,H/2+(p[1]-H/2)*k,k]}
-function frame(now){run=false;var dt=Math.min(.05,(now-last)/1000);last=now;dark=de.dataset.theme==='dark';
-var target=mo?Math.min(1.08,scrollY/end()):0;var prev=sNow;sNow+=(target-sNow)*(mo?Math.min(1,dt*3.2):1);var v=(sNow-prev)/(dt||.016);
-var L=lap(),e=.004,p=at(sNow,L);
+function frame(now){run=false;if(!KEYS||Math.max(1,de.scrollHeight-innerHeight)!==MAXY)plan();var dt=Math.min(.05,(now-last)/1000);last=now;dark=de.dataset.theme==='dark';
+var target=mo?Math.min(MAXY,scrollY):0,prev=yNow;yNow+=(target-yNow)*(mo?Math.min(1,dt*3.2):1);var v=(yNow-prev)/(dt||.016),e=7,p=at(yNow);
 var intro=mo?Math.min(1,(now-t0)/1900):1,ie=1-Math.pow(1-intro,3);
 if(intro<1){var st=[W+140,-60,260];p=[st[0]+(p[0]-st[0])*ie,st[1]+(p[1]-st[1])*ie,st[2]+(p[2]-st[2])*ie]}
-if(intro<1||Math.abs(v)>.0005)moved=now;
+if(intro<1||Math.abs(v)>1)moved=now;
 /* It hovers for a few seconds after each move, then settles and the drawing stops. */
-var idle=mo?Math.max(0,1-Math.abs(v)*30)*ie*Math.max(0,Math.min(1,1-(now-moved-4000)/3000)):0,tt=now/1000;
+var idle=mo?Math.max(0,1-Math.abs(v)/60)*ie*Math.max(0,Math.min(1,1-(now-moved-4000)/3000)):0,tt=now/1000;
 p[1]+=Math.sin(tt*1.7)*7*idle;p[0]+=Math.sin(tt*.9)*5*idle;
-/* Which way the plane points: along its path, nose first, whichever way you scroll. */
-var a=at(Math.max(0,sNow-e),L),b=at(Math.min(1.08,sNow+e),L),dir=sub(b,a);dir[1]=-dir[1];
-if(intro<1)dir=nrm([-1,-.3+(1-ie)*-.2,-.4*(1-ie)]);else{if(v<-.002)dir=[-dir[0],-dir[1],-dir[2]];if(Math.abs(v)<.002)dir=REST}
+/* Which way it points: along its path, nose first, whichever way you scroll. */
+var a=at(yNow-e),b=at(yNow+e),dir=sub(b,a);dir[1]=-dir[1];
+if(intro<1)dir=nrm([-1,-.3+(1-ie)*-.2,-.4*(1-ie)]);else{if(v<-4)dir=[-dir[0],-dir[1],-dir[2]];if(Math.abs(v)<4)dir=REST}
 dir=nrm(dir);if(dot(dir,fw)<-.6){var side=nrm(crs(fw,[0,1,0]));dir=nrm([dir[0]+side[0]*.9,dir[1]+side[1]*.9,dir[2]+side[2]*.9])}
 var kf=Math.min(1,dt*5);fw=nrm([fw[0]+(dir[0]-fw[0])*kf,fw[1]+(dir[1]-fw[1])*kf,fw[2]+(dir[2]-fw[2])*kf]);
-var c0=at(Math.max(0,sNow-e*3),L),c2=at(Math.min(1.08,sNow+e*3),L),acc=[c0[0]+c2[0]-2*p[0],-(c0[1]+c2[1]-2*p[1]),c0[2]+c2[2]-2*p[2]];
+/* It banks into its turns, like a real glider. */
+var c0=at(yNow-e*3),c2=at(yNow+e*3),acc=[c0[0]+c2[0]-2*p[0],-(c0[1]+c2[1]-2*p[1]),c0[2]+c2[2]-2*p[2]];
 var rt=nrm(crs(fw,[0,1,0])),want=Math.max(-.9,Math.min(.9,-dot(acc,rt)*.02*Math.sign(v||1)))+Math.sin(tt*1.1)*.08*idle;roll+=(want-roll)*Math.min(1,dt*3);
 var up=crs(rt,fw),cr_=Math.cos(roll),sr=Math.sin(roll),R=tilt([rt[0]*cr_+up[0]*sr,rt[1]*cr_+up[1]*sr,rt[2]*cr_+up[2]*sr]),U=tilt([up[0]*cr_-rt[0]*sr,up[1]*cr_-rt[1]*sr,up[2]*cr_-rt[2]*sr]),FW=tilt(fw);
-var S=Math.max(34,Math.min(92,W*.058));
-function wp(m){return [p[0]+(m[0]*FW[0]+m[1]*U[0]+m[2]*R[0])*S,p[1]-(m[0]*FW[1]+m[1]*U[1]+m[2]*R[1])*S,p[2]+(m[0]*FW[2]+m[1]*U[2]+m[2]*R[2])*S]}
-var V={};for(var q in P)V[q]=wp(P[q]);
+var S=Math.max(34,Math.min(92,W*.058)),sp=Math.min(1,Math.abs(v)/900),flex=Math.sin(tt*14)*.025*sp;
+function wp(m){var y=m[1]+(Math.abs(m[2])>.3?flex*Math.abs(m[2]):0);return [p[0]+(m[0]*FW[0]+y*U[0]+m[2]*R[0])*S,p[1]-(m[0]*FW[1]+y*U[1]+m[2]*R[1])*S,p[2]+(m[0]*FW[2]+y*U[2]+m[2]*R[2])*S]}
+var V={};for(var k in P)V[k]=wp(P[k]);
 cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
 var vis=p[0]>-200&&p[0]<W+200&&p[1]>-200&&p[1]<H+200;
-var tail=proj(wp([-.6,.02,0]));if(mo&&Math.abs(v)>.004&&intro>=1||intro<1)trail.push([tail[0],tail[1],now]);while(trail.length&&now-trail[0][2]>900)trail.shift();
-if(!vis&&!trail.length){if(mo&&(Math.abs(target-sNow)>.001||intro<1))tick();return}
+var tail=proj(wp([-.6,.02,0]));if(mo&&Math.abs(v)>7&&intro>=1||intro<1)trail.push([tail[0],tail[1],now]);while(trail.length&&now-trail[0][2]>900)trail.shift();
+if(!vis&&!trail.length){if(mo&&(Math.abs(target-yNow)>.5||intro<1))tick();return}
+var tn=tint(yNow),sg=seg(Math.max(0,Math.min(MAXY,yNow))),onLap=KEYS[sg.i].m==='lap'||KEYS[sg.i+1].m==='lap';
 cx.save();
 /* Behind the laptop: hide what the laptop covers. */
-if(p[2]<0){var r=L.r;cx.beginPath();cx.rect(0,0,W,H);if(L.photo){cx.rect(r.left+r.width*.118,r.top,r.width*.764,r.height*.72);cx.rect(r.left+r.width*.02,r.top+r.height*.7,r.width*.96,r.height*.1)}else cx.rect(r.left,r.top,r.width,r.height);cx.clip('evenodd')}
-if(trail.length>1){cx.lineCap='round';for(var i=1;i<trail.length;i++){var age=(now-trail[i][2])/900;cx.strokeStyle='rgba('+(dark?'120,190,255,':'30,136,245,')+(1-age)*.28+')';cx.lineWidth=1.6*(1-age)+.4;cx.beginPath();cx.moveTo(trail[i-1][0],trail[i-1][1]);cx.lineTo(trail[i][0],trail[i][1]);cx.stroke()}}
-if(vis){var pr={};for(q in V)pr[q]=proj(V[q]);
-/* A soft shadow, further and softer the nearer the plane comes. */
+if(p[2]<0&&onLap){var le=lapEl(),r=le.getBoundingClientRect(),ph=le.classList.contains('mbp-photo');cx.beginPath();cx.rect(0,0,W,H);if(ph){cx.rect(r.left+r.width*.118,r.top,r.width*.764,r.height*.72);cx.rect(r.left+r.width*.02,r.top+r.height*.7,r.width*.96,r.height*.1)}else cx.rect(r.left,r.top,r.width,r.height);cx.clip('evenodd')}
+if(trail.length>1){cx.lineCap='round';var tc=tn[3]>.05?[tn[0],tn[1],tn[2]].map(Math.round).join(','):(dark?'120,190,255':'30,136,245');for(var i=1;i<trail.length;i++){var age=(now-trail[i][2])/900;cx.strokeStyle='rgba('+tc+','+(1-age)*.28+')';cx.lineWidth=1.6*(1-age)+.4;cx.beginPath();cx.moveTo(trail[i-1][0],trail[i-1][1]);cx.lineTo(trail[i][0],trail[i][1]);cx.stroke()}}
+if(vis){var pr={};for(k in V)pr[k]=proj(V[k]);
+/* A soft shadow on the page, further and softer the nearer the plane comes. */
 var depth=Math.max(0,p[2]),off=22+depth*.08;cx.save();if('filter' in cx)cx.filter='blur('+(6+depth*.03)+'px)';cx.fillStyle=dark?'rgba(0,0,0,.35)':'rgba(10,40,90,.16)';cx.beginPath();
-['n','lt','k','rt'].forEach(function(q,i){var x=pr[q][0],y=pr[q][1]+off;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.closePath();cx.fill();cx.restore();
-var list=FACES.map(function(f){var A=V[f[0]],B=V[f[1]],C=V[f[2]],Aw=[A[0],-A[1],A[2]],n=nrm(crs(sub([B[0],-B[1],B[2]],Aw),sub([C[0],-C[1],C[2]],Aw)));if(n[2]<0)n=[-n[0],-n[1],-n[2]];
-return {f:f,n:n,z:(A[2]+B[2]+C[2])/3}}).sort(function(a,b){return a.z-b.z});
-list.forEach(function(o){var f=o.f,l=Math.max(0,dot(o.n,LIGHT)),h=Math.pow(Math.max(0,dot(o.n,nrm([LIGHT[0],LIGHT[1],LIGHT[2]+1]))),24),
-bri=(.5+.55*l)*f[3],a=pr[f[0]],b=pr[f[1]],c=pr[f[2]];
-var top=dark?[226,234,246]:[255,255,255],low=dark?[96,118,150]:[150,172,204];function col(m,s){return 'rgb('+[0,1,2].map(function(i){return Math.round(low[i]+(top[i]-low[i])*Math.min(1,m)+s*255*.25)}).join(',')+')'}
-var g=cx.createLinearGradient(a[0],a[1],(b[0]+c[0])/2,(b[1]+c[1])/2);g.addColorStop(0,col(bri+.06,h));g.addColorStop(1,col(bri-.08,h*.4));
-cx.fillStyle=g;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.lineTo(c[0],c[1]);cx.closePath();cx.fill();
-cx.strokeStyle=dark?'rgba(20,30,50,.35)':'rgba(70,95,135,.22)';cx.lineWidth=.7;cx.lineJoin='round';cx.stroke()});
-/* The centre fold, a touch darker. */
-cx.strokeStyle=dark?'rgba(10,20,40,.45)':'rgba(60,85,125,.35)';cx.lineWidth=.9;cx.beginPath();cx.moveTo(pr.n[0],pr.n[1]);cx.lineTo((pr.lr[0]+pr.rr[0])/2,(pr.lr[1]+pr.rr[1])/2);cx.stroke()}
+['n','lf','lt','k','rt','rf'].forEach(function(q,i){var x=pr[q][0],y=pr[q][1]+off;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.closePath();cx.fill();cx.restore();
+/* Paper: near white, a cool shade in the folds, the section's tint mixed in. */
+var top=dark?[226,234,246]:[255,255,255],low=dark?[92,112,145]:[150,170,202];top=[0,1,2].map(function(j){return mix(top[j],tn[j],tn[3])});low=[0,1,2].map(function(j){return mix(low[j],tn[j]*.62,Math.min(1,tn[3]*1.1))});
+function col(m,s){return 'rgb('+[0,1,2].map(function(i){return Math.max(0,Math.min(255,Math.round(low[i]+(top[i]-low[i])*Math.min(1,m)+s*255*.25)))}).join(',')+')'}
+function mid(x,y){return [(x[0]+y[0])/2,(x[1]+y[1])/2]}
+var list=FACES.map(function(f){var A=V[f.v[0]],B=V[f.v[1]],C=V[f.v[2]],Aw=[A[0],-A[1],A[2]],n=nrm(crs(sub([B[0],-B[1],B[2]],Aw),sub([C[0],-C[1],C[2]],Aw)));if(n[2]<0)n=[-n[0],-n[1],-n[2]];
+var z=0;f.v.forEach(function(q){z+=V[q][2]});return {f:f,n:n,z:z/f.v.length}}).sort(function(a,b){return a.z-b.z});
+list.forEach(function(o){var f=o.f,l=Math.max(0,dot(o.n,LIGHT)),h=Math.pow(Math.max(0,dot(o.n,nrm([LIGHT[0],LIGHT[1],LIGHT[2]+1]))),24),bri=(.48+.58*l)*f.f,pts=f.v.map(function(q){return pr[q]}),g;
+/* Wings darken towards the centre fold, the keel towards its lower edge: the soft shade real folded paper has. */
+if(f.t==='wing'){var s0=mid(pts[0],pts[3]),s1=mid(pts[1],pts[2]);g=cx.createLinearGradient(s0[0],s0[1],s1[0],s1[1]);g.addColorStop(0,col(bri-.16,h*.3));g.addColorStop(.35,col(bri,h));g.addColorStop(1,col(bri+.07,h*.6))}
+else if(f.t==='keel'){var k0=mid(pts[0],pts[1]),k1=pts[2];if(f.v[1]==='k'){k0=mid(pts[0],pts[2]);k1=pts[1]}g=cx.createLinearGradient(k0[0],k0[1],k1[0],k1[1]);g.addColorStop(0,col(bri+.04,h));g.addColorStop(1,col(bri-.14,0))}
+else{g=cx.createLinearGradient(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);g.addColorStop(0,col(bri-.04,h*.5));g.addColorStop(1,col(bri+.08,h))}
+cx.fillStyle=g;cx.beginPath();pts.forEach(function(c,i){i?cx.lineTo(c[0],c[1]):cx.moveTo(c[0],c[1])});cx.closePath();cx.fill();
+cx.strokeStyle=dark?'rgba(20,30,50,.3)':'rgba(70,95,135,.18)';cx.lineWidth=.6;cx.lineJoin='round';cx.stroke()});
+/* Crisp creases: a dark centre fold and the tip folds, and light catching the leading edges. */
+cx.lineCap='round';cx.strokeStyle=dark?'rgba(10,20,40,.5)':'rgba(55,80,120,.38)';cx.lineWidth=.9;cx.beginPath();cx.moveTo(pr.n[0],pr.n[1]);var m2=mid(pr.lr,pr.rr);cx.lineTo(m2[0],m2[1]);
+cx.moveTo(pr.lf[0],pr.lf[1]);cx.lineTo(pr.lt[0],pr.lt[1]);cx.moveTo(pr.rf[0],pr.rf[1]);cx.lineTo(pr.rt[0],pr.rt[1]);cx.stroke();
+cx.strokeStyle=dark?'rgba(255,255,255,.35)':'rgba(255,255,255,.85)';cx.lineWidth=1;cx.beginPath();cx.moveTo(pr.n[0],pr.n[1]);cx.lineTo(pr.lf[0],pr.lf[1]);cx.lineTo(pr.lw[0],pr.lw[1]);cx.moveTo(pr.n[0],pr.n[1]);cx.lineTo(pr.rf[0],pr.rf[1]);cx.lineTo(pr.rw[0],pr.rw[1]);cx.stroke()}
 cx.restore();if(mo&&(now-moved<7200||trail.length))tick()}
 function tick(){if(!run){run=true;requestAnimationFrame(frame)}}
-size();addEventListener('resize',function(){size();tick()});addEventListener('scroll',tick,{passive:true});
+size();addEventListener('resize',function(){size();tick()});addEventListener('load',function(){KEYS=null;tick()});addEventListener('scroll',tick,{passive:true});
+document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){moved=performance.now();tick()})});
 new MutationObserver(tick).observe(de,{attributes:true,attributeFilter:['data-theme']});tick()})();
 (function(){var b=document.querySelector('.fbuy'),h=document.querySelector('.fhero'),d=document.getElementById('demo');if(!b||!h||!d||!('IntersectionObserver' in window))return;
 var hv=true,dv=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===h)hv=e.isIntersecting;else dv=e.isIntersecting});b.classList.toggle('on',!hv&&!dv)});io.observe(h);io.observe(d)})();
@@ -1169,7 +1206,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="nJTgqK1Vprr5DbmlirW1rg==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
 var L={auto:'Automatic',light:'Light',dark:'Dark'},N={auto:'light',light:'dark',dark:'auto'};
 function label(){var p=d.dataset.pref||'auto',t='Appearance: '+L[p]+' (click for '+L[N[p]]+')';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){try{localStorage.setItem('look',N[d.dataset.pref||'auto'])}catch(e){}applyLook();label()});label()})()</script>
