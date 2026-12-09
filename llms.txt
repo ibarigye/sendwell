@@ -1,0 +1,24 @@
+# Sendwell
+
+> Sendwell is bulk email software for banks and other large senders. Campaigns are designed on brand, approved by a second person and sent from the organisation's own servers and own domain, at a pace inboxes trust.
+
+## What it does
+- Design: a drag-and-drop designer with the organisation's header, footer, colours and fonts built in. Designs can come in from Figma or an HTML file.
+- Approve: optional four-eyes approval. Someone other than the sender signs off, and the email is frozen at that moment, so what was approved is what is sent.
+- Send: paced sending from the organisation's own domain. New domains start at 200 emails a day and step up over about five weeks.
+- Measure: opens and clicks from real people only. Security scanners and Apple Mail preloads are left out of the numbers.
+
+## Built to reach the inbox and pass an audit
+- DKIM, SPF, bounce and DMARC records are checked against public DNS before the first email leaves.
+- One-click unsubscribe headers, as Gmail and Yahoo ask for. Anyone who unsubscribes is never mailed again.
+- Safety stop: a spike in bounces or spam complaints pauses that domain's campaigns.
+- Roles for every person (admin, editor, approver, viewer), checked on the server.
+- An audit log that can't be edited.
+- Runs on the organisation's own servers. Contact lists never pass through a sending provider.
+
+## Branding
+Each organisation gets its own sign-in page and app in its own colours, at its own address (for example email.yourbank.com).
+
+## Links
+- Home: https://gosendwell.com/
+- Request a demo: https://gosendwell.com/#demo

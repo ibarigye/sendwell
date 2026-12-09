@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-look="light"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<html lang="en" data-theme="light" data-look="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -15,12 +15,12 @@ document.addEventListener('click',function(e){shut(e.target)});document.addEvent
 document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('form[data-confirm]');if(!f)return;if(f.dataset.confirmed){delete f.dataset.confirmed;return}e.preventDefault();var b=e.submitter;var g=document.getElementById('ask');if(!g){g=document.createElement('dialog');g.id='ask';g.className='ask';g.innerHTML='<p></p><div class="actions"><button type="button" class="secondary" value="no">Cancel</button><button type="button" class="danger-fill" value="yes"></button></div>';document.body.appendChild(g);g.addEventListener('click',function(x){if(x.target===g)g.close('no')});g.querySelectorAll('button').forEach(function(k){k.addEventListener('click',function(){g.close(k.value)})})}g.querySelector('p').textContent=f.dataset.confirm;g.querySelector('[value=yes]').textContent=(b&&b.textContent.trim())||'Continue';g.onclose=function(){if(g.returnValue==='yes'){f.dataset.confirmed='1';f.requestSubmit(b&&b.form===f?b:undefined)}};g.returnValue='';g.showModal();g.querySelector('[value=no]').focus()},true)})();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion')</script>
 <meta name="theme-color" content="#f5f5f7"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<title>Sendwell · Email campaigns from your own servers</title>
+<title>Sendwell · Email campaigns from your own servers</title><link rel="canonical" href="https://gosendwell.com/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gosendwell.com/#org","name":"Sendwell","url":"https://gosendwell.com/","logo":"https://gosendwell.com/apple-touch-icon.png"},{"@type":"WebSite","@id":"https://gosendwell.com/#site","name":"Sendwell","url":"https://gosendwell.com/","publisher":{"@id":"https://gosendwell.com/#org"}},{"@type":"SoftwareApplication","name":"Sendwell","url":"https://gosendwell.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Bulk email campaigns for banks and other large senders, sent from your own servers and your own domain, with four-eyes approval, domain warm-up, one-click unsubscribe and reports that count real people only.","publisher":{"@id":"https://gosendwell.com/#org"},"image":"https://gosendwell.com/share.jpg"}]}</script>
 <meta name="description" content="Design, approve and send email campaigns from your own domain and your own servers. Four-eyes approval, domain warm-up and reports that count real people only.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Sendwell"><meta property="og:url" content="https://ibarigye.github.io/sendwell/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sendwell"><meta property="og:url" content="https://gosendwell.com/">
 <meta property="og:title" content="Sendwell · Email campaigns from your own servers"><meta property="og:description" content="Email campaigns for banks and large senders, sent from your own servers.">
-<meta property="og:image" content="https://ibarigye.github.io/sendwell/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sendwell: bulk email from your own servers, with the app on a laptop.">
+<meta property="og:image" content="https://gosendwell.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sendwell: bulk email from your own servers, with the app on a laptop.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
@@ -1067,7 +1067,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1206,7 +1206,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="bRI7XwvBL7eZ7t8cl0t+DA==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
 var L={auto:'Automatic',light:'Light',dark:'Dark'},N={auto:'light',light:'dark',dark:'auto'};
 function label(){var p=d.dataset.pref||'auto',t='Appearance: '+L[p]+' (click for '+L[N[p]]+')';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){try{localStorage.setItem('look',N[d.dataset.pref||'auto'])}catch(e){}applyLook();label()});label()})()</script>
