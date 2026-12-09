@@ -702,7 +702,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 .mbp-island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:84px;height:22px;border-radius:11px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .mbp-island::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3a5a,#05070c 70%)}
 .mbp-desk .show-grid .mk-chart{height:300px}
-@media (max-width:900px){.mbp-photo,.mbp-menu,.mbp-island,.mbp::before,.mbp::after{display:none}.mbp-screen{position:static;width:auto;height:auto;overflow:visible;border-radius:0;background:none}.mbp-desk{position:static;width:auto;height:auto;transform:none;padding:0;background:none;display:block}}
+@media (max-width:600px){.mbp-photo,.mbp-menu,.mbp-island,.mbp::before,.mbp::after{display:none}.mbp-screen{position:static;width:auto;height:auto;overflow:visible;border-radius:0;background:none}.mbp-desk{position:static;width:auto;height:auto;transform:none;padding:0;background:none;display:block}}
 /* iPad Pro in landscape: thin even bezel, camera on the long edge. Concentric: 44 = 32 + 12; the art inside 20 = 32 - 12. */
 .ipad{position:relative}
 .ipad::after{content:"";position:absolute;inset:8% 9% 1.5%;border-radius:4%/6%;box-shadow:0 36px 70px -12px rgba(0,20,70,.32),0 8px 20px -6px rgba(0,20,70,.16);z-index:0;pointer-events:none}
@@ -767,7 +767,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 .fbuy:hover{text-decoration:none}.fbuy b{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600}.fbuy:hover b{filter:brightness(1.1)}
 @media (prefers-reduced-transparency:reduce){.fbuy{background:var(--window)}}
 @media (max-width:600px){.fbuy{left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));justify-content:space-between}}
-@media (max-width:900px){.show-grid{grid-template-columns:1fr}.show-grid .mk-chart,.mbp-desk .show-grid .mk-chart{height:96px}.show-grid .mk-ok .mk-small{display:none}.chip{display:none}.show-pin,.say-pin{padding:0 20px}.show-pin{gap:32px}}
+@media (max-width:600px){.show-grid{grid-template-columns:1fr}.show-grid .mk-chart,.mbp-desk .show-grid .mk-chart{height:96px}.show-grid .mk-ok .mk-small{display:none}.chip{display:none}.show-pin,.say-pin{padding:0 20px}.show-pin{gap:32px}}
 
 /* Scrubbed with the scroll where the browser can (Chrome, Safari 26): it runs off the main thread, so it stays smooth. */
 @supports (animation-timeline:view()){
@@ -778,7 +778,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
   /* The app rises from below, small, and grows to full size while the section stays pinned. */
   .motion .show{height:220svh;padding:0;view-timeline:--show}
   .motion .show-pin{position:sticky;top:64px;height:calc(100svh - 64px);justify-content:flex-start;padding-top:max(16px,2svh)}
-  @media (max-width:900px){.motion .show-pin{justify-content:center;padding-top:0}}
+  @media (max-width:600px){.motion .show-pin{justify-content:center;padding-top:0}}
   .motion .show-stage,.motion .hl-tile,.motion .fsplit .ipad{will-change:transform}
   .motion .show-stage{animation:grow linear both;animation-timeline:--show;animation-range:entry 40% contain 40%}
   .motion .show-frame .mk-meter i{transform-origin:left;animation:fill linear both;animation-timeline:--show;animation-range:contain 30% contain 62%}
