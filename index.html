@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-look="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -597,7 +597,7 @@ dialog.sheet .ic{margin:0 auto 16px}dialog.sheet h2{margin:0 0 4px;font-size:var
 .icon-btn{width:38px;min-width:38px;padding:0!important}.icon-btn svg{width:20px;height:20px}
 .look-btn{width:44px;min-width:44px;min-height:44px}.look-float{position:fixed;top:16px;right:16px;z-index:5;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}
 @media (prefers-reduced-transparency:reduce){.look-float{background:var(--window)}}
-.look-ic{display:none}[data-pref=auto] .look-ic-auto,[data-pref=light] .look-ic-light,[data-pref=dark] .look-ic-dark{display:inline-flex}
+.look-ic{display:none}[data-theme=light] .look-ic-light,[data-theme=dark] .look-ic-dark{display:inline-flex}
 @media (min-width:861px){[data-menu=hidden] .tabbar{display:none}}
 @media (max-width:860px){.menu-btn{display:none}}
 /* Logos: both are rendered, the look shows the right one */
@@ -775,7 +775,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 @media (max-width:600px){.show-pin,.say-pin{padding:0 20px}.show-pin{gap:32px}.chip{padding:8px 12px;gap:6px;font-size:var(--fs-caption)}.chip svg{width:14px;height:14px}.chip.c1{left:-6px;top:14%}.chip.c2{right:-6px;top:56%}.chip.c3{left:6%;bottom:-12px}}
 /* iPad and phone: the laptop is drawn larger than the screen and cropped at the sides, so its screen stays big and readable. */
 @media (max-width:900px){.show-stage{width:122vw;max-width:none;--drop:max(0px,calc((100svh - 64px - 84vw) / 2 - 24px))}.chip.c1{left:calc(11vw + 16px)}.chip.c2{right:calc(11vw + 16px)}.chip.c3{left:calc(11vw + 32px)}}
-@media (max-width:600px){.show-stage{width:142vw;--drop:max(0px,calc((100svh - 64px - 97.7vw) / 2 - 16px))}.chip.c1{left:calc(21vw + 12px)}.chip.c2{right:calc(21vw + 12px)}.chip.c3{left:calc(21vw + 20px)}}
+@media (max-width:600px){.show-stage{width:142vw;--drop:max(0px,calc(100svh - 64px - max(16px,2svh) - 70.3vw - 88px));--end:.72}.chip.c1{left:calc(21vw + 12px)}.chip.c2{right:calc(21vw + 12px)}.chip.c3{left:calc(21vw + 20px);bottom:24%}}
 
 /* Scrubbed with the scroll where the browser can (Chrome, Safari 26): it runs off the main thread, so it stays smooth. */
 @supports (animation-timeline:view()){
@@ -823,8 +823,8 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 @keyframes copy-out{to{opacity:0;transform:translate3d(0,-80px,0) scale(.96)}}
 @keyframes title-out{to{opacity:0;transform:translate3d(0,-40px,0) scale(.94)}}
 @keyframes grow{from{transform:scale(.72)}}
-/* iPad and phone: the larger laptop also settles to the middle of the screen as it grows. */
-@keyframes grow-sm{from{transform:translateY(0) scale(.72)}to{transform:translateY(var(--drop,0px)) scale(1)}}
+/* iPad: the larger laptop settles to the middle. Phone: it keeps its first-screen size and settles to the base of the screen. */
+@keyframes grow-sm{from{transform:translateY(0) scale(.72)}to{transform:translateY(var(--drop,0px)) scale(var(--end,1))}}
 @keyframes fill{from{transform:scaleX(0)}}
 @keyframes settle{from{transform:scale(1.18)}}
 @keyframes wash{from{opacity:1}to{opacity:0}}
@@ -953,7 +953,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <header class="fnav"><div class="fwrap fnav-in">
 <a class="fmark" href="#main" aria-label="Sendwell, home"><svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sw-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DF6"/><stop offset="1" stop-color="#1D3B8F"/></linearGradient></defs><rect width="100" height="100" rx="22.5" fill="url(#sw-front)"/><path d="M82 16 18 35 66 35Z" fill="#fff"/><path d="M66 35 18 35 82 50Z" fill="#fff" fill-opacity=".7"/><path d="M18 50 82 65 34 65Z" fill="#fff" fill-opacity=".7"/><path d="M34 65 82 65 18 84Z" fill="#fff"/></svg><span>Sendwell</span></a>
 <nav aria-label="Sections"><a href="#product">Product</a><a href="#features">Features</a><a href="#brand">Your Brand</a><a href="#trust">Delivery</a><a href="#demo">Request a Demo</a></nav>
-<button type="button" class="secondary icon-btn look-btn " data-look-toggle aria-label="Appearance: Automatic" title="Appearance: Automatic"><span class="look-ic look-ic-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="look-ic look-ic-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="look-ic look-ic-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span></button><a class="btn" href="signin.html">Sign In</a></div></header>
+<button type="button" class="secondary icon-btn look-btn " data-look-toggle aria-label="Switch Appearance" title="Switch Appearance"><span class="look-ic look-ic-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="look-ic look-ic-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="look-ic look-ic-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span></button><a class="btn" href="signin.html">Sign In</a></div></header>
 <canvas class="plane3d" aria-hidden="true"></canvas>
 <main id="main">
 <section class="fhero" data-enter aria-labelledby="hero-title">
@@ -1067,7 +1067,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1206,8 +1206,10 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="sJLC0BFr3tglkzgxgeYtPw==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
-var L={auto:'Automatic',light:'Light',dark:'Dark'},N={auto:'light',light:'dark',dark:'auto'};
-function label(){var p=d.dataset.pref||'auto',t='Appearance: '+L[p]+' (click for '+L[N[p]]+')';b.setAttribute('aria-label',t);b.title=t}
-b.addEventListener('click',function(){try{localStorage.setItem('look',N[d.dataset.pref||'auto'])}catch(e){}applyLook();label()});label()})()</script>
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+/* One tap always flips what you see, Light to Dark or Dark to Light, and remembers it on this device. */
+function next(){return d.dataset.theme==='dark'?'light':'dark'}
+function label(){var t=d.dataset.theme==='dark'?'Switch to Light Appearance':'Switch to Dark Appearance';b.setAttribute('aria-label',t);b.title=t}
+b.addEventListener('click',function(){try{localStorage.setItem('look',next())}catch(e){}applyLook();label()});
+new MutationObserver(label).observe(d,{attributes:true,attributeFilter:['data-theme']});label()})()</script>
 <script>(function(){var f=document.querySelector('form[data-preview]');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var h=f.querySelector('.hint');h.textContent='This is a preview, so the request was not sent. Ask Ibari for a demo.';h.setAttribute('role','status')})})()</script></body></html>
