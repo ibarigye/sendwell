@@ -9,6 +9,10 @@ for name in ('approve.jpg', 'ipad.webp', 'iphone.webp', 'macbook.webp', 'reader.
     open('front/' + name, 'wb').write(urllib.request.urlopen(base + '/front/' + name).read())
 s = re.sub(r'src="/front/([^"?]+)\?v=[^"]*"', r'src="front/\1"', s)
 s = s.replace('href="/favicon.svg"', 'href="favicon.svg"')
+SITE = 'https://ibarigye.github.io/sendwell/'
+s = s.replace(base + '/front/share.jpg', SITE + 'share.jpg').replace(base + '/', SITE)
+s = s.replace('href="/apple-touch-icon.png"', 'href="apple-touch-icon.png"')
+s = s.replace('href="/favicon-32.png"', 'href="favicon-32.png"')
 s = s.replace('<a class="btn secondary" href="/login">Sign In</a>', '<a class="btn secondary" href="signin.html">Try the App</a>')
 s = s.replace('<p class="muted">Already using Sendwell? <a href="/login">Sign in</a>.</p>', '<p class="muted">Want to look around first? <a href="signin.html">Try the app</a>.</p>')
 s = s.replace('href="/login"', 'href="signin.html"')
