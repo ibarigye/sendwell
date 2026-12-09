@@ -592,7 +592,7 @@ dialog.sheet .ic{margin:0 auto 16px}dialog.sheet h2{margin:0 0 4px;font-size:var
 .icon-btn{width:38px;min-width:38px;padding:0!important}.icon-btn svg{width:20px;height:20px}
 .look-btn{width:44px;min-width:44px;min-height:44px}.look-float{position:fixed;top:16px;right:16px;z-index:5;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}
 @media (prefers-reduced-transparency:reduce){.look-float{background:var(--window)}}
-.look-ic{display:none}[data-pref=auto] .look-ic-auto,[data-pref=light] .look-ic-light,[data-pref=dark] .look-ic-dark{display:inline-flex}
+.look-ic{display:none}[data-theme=light] .look-ic-light,[data-theme=dark] .look-ic-dark{display:inline-flex}
 @media (min-width:861px){[data-menu=hidden] .tabbar{display:none}}
 @media (max-width:860px){.menu-btn{display:none}}
 /* Logos: both are rendered, the look shows the right one */
@@ -644,20 +644,20 @@ f.addEventListener('input',count);f.addEventListener('change',count);count()})()
 </main>
 <div class="toolbar"><span class="who"><b>Demo Bank</b></span><span class="who">admin@demo.test</span>
 <button type="button" class="secondary icon-btn menu-btn" data-menu-toggle aria-label="Hide Menu" title="Hide Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></svg></button>
-<button type="button" class="secondary icon-btn" data-look-toggle aria-label="Appearance: Automatic" title="Appearance: Automatic"><span class="look-ic look-ic-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="look-ic look-ic-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="look-ic look-ic-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span></button>
+<button type="button" class="secondary icon-btn" data-look-toggle aria-label="Switch Appearance" title="Switch Appearance"><span class="look-ic look-ic-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span><span class="look-ic look-ic-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="look-ic look-ic-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span></button>
 <a class="btn secondary" href="account.html">Account</a>
 <form method="post" action="signin.html" data-signout><button class="secondary">Sign Out</button></form></div>
 <div class="grabber" aria-hidden="true"></div>
 </div></div><script nonce="+aMyg+L98Zz0L0GDO3rtHQ==">(function(){var seen=Date.now();
 ['pointerdown','keydown','input'].forEach(function(k){addEventListener(k,function(){if(Date.now()-seen>240000){seen=Date.now();fetch('/ping',{credentials:'same-origin'})}},{passive:true,capture:true})});})();
-(function(){var d=document.documentElement,L={auto:'Automatic',light:'Light',dark:'Dark'},N={auto:'light',light:'dark',dark:'auto'};
+(function(){var d=document.documentElement;
 var lb=document.querySelector('[data-look-toggle]'),mb=document.querySelector('[data-menu-toggle]');
-function label(){var p=d.dataset.pref||'auto',t='Appearance: '+L[p]+' (click for '+L[N[p]]+')';lb.setAttribute('aria-label',t);lb.title=t}
+function label(){var t=d.dataset.theme==='dark'?'Switch to Light Appearance':'Switch to Dark Appearance';lb.setAttribute('aria-label',t);lb.title=t}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var calm=matchMedia('(prefers-reduced-motion: reduce)'),spring='cubic-bezier(.34,1.56,.64,1)';
 function play(el,k){if(el&&el.animate&&!calm.matches)el.animate(k,{duration:420,easing:spring})}
-lb.addEventListener('click',function(){save('look',N[d.dataset.pref||'auto']);applyLook();label();
-play(lb.querySelector('.look-ic-'+d.dataset.pref+' svg'),[{opacity:0,transform:'scale(.4) rotate(-45deg)'},{opacity:1,transform:'none'}])});label();
+lb.addEventListener('click',function(){save('look',d.dataset.theme==='dark'?'light':'dark');applyLook();label();
+play(lb.querySelector('.look-ic-'+d.dataset.theme+' svg'),[{opacity:0,transform:'scale(.4) rotate(-45deg)'},{opacity:1,transform:'none'}])});label();
 function mlabel(){var h=d.dataset.menu==='hidden',t=h?'Show Menu':'Hide Menu';mb.setAttribute('aria-label',t);mb.title=t;mb.setAttribute('aria-pressed',h)}
 mb.addEventListener('click',function(){if(d.dataset.menu==='hidden'){delete d.dataset.menu;save('menu','shown')}else{d.dataset.menu='hidden';save('menu','hidden')}mlabel();
 play(mb.querySelector('svg'),[{transform:'translateX(-4px)'},{transform:'none'}])});mlabel()})()</script></body></html>
