@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-look="light"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="wMv0P0IUmabmwgjpKjn2PQ==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<script nonce="ivE7uQc36RX9AwejLIwm8g==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -769,6 +769,9 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 @media (prefers-reduced-transparency:reduce){.fbuy{background:var(--window)}}
 @media (max-width:600px){.fbuy{left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));justify-content:space-between}}
 @media (max-width:600px){.show-pin,.say-pin{padding:0 20px}.show-pin{gap:32px}.chip{padding:8px 12px;gap:6px;font-size:var(--fs-caption)}.chip svg{width:14px;height:14px}.chip.c1{left:-6px;top:14%}.chip.c2{right:-6px;top:56%}.chip.c3{left:6%;bottom:-12px}}
+/* iPad and phone: the laptop is drawn larger than the screen and cropped at the sides, so its screen stays big and readable. */
+@media (max-width:900px){.show-stage{width:122vw;max-width:none;--drop:max(0px,calc((100svh - 64px - 84vw) / 2 - 24px))}.chip.c1{left:calc(11vw + 16px)}.chip.c2{right:calc(11vw + 16px)}.chip.c3{left:calc(11vw + 32px)}}
+@media (max-width:600px){.show-stage{width:142vw;--drop:max(0px,calc((100svh - 64px - 97.7vw) / 2 - 16px))}.chip.c1{left:calc(21vw + 12px)}.chip.c2{right:calc(21vw + 12px)}.chip.c3{left:calc(21vw + 20px)}}
 
 /* Scrubbed with the scroll where the browser can (Chrome, Safari 26): it runs off the main thread, so it stays smooth. */
 @supports (animation-timeline:view()){
@@ -781,6 +784,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
   .motion .show-pin{position:sticky;top:64px;height:calc(100svh - 64px);justify-content:flex-start;padding-top:max(16px,2svh)}
   .motion .show-stage,.motion .hl-tile,.motion .fsplit .ipad{will-change:transform}
   .motion .show-stage{animation:grow linear both;animation-timeline:--show;animation-range:entry 40% contain 40%}
+  @media (max-width:900px){.motion .show-stage{animation-name:grow-sm}}
   .motion .show-frame .mk-meter i{transform-origin:left;animation:fill linear both;animation-timeline:--show;animation-range:contain 30% contain 62%}
   .motion .show-frame .mk-chart i{transform-origin:bottom;animation:bar-up linear both;animation-timeline:--show;
     animation-range:contain calc(34% + var(--i) * 2%) contain calc(46% + var(--i) * 2%)}
@@ -815,6 +819,8 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 @keyframes copy-out{to{opacity:0;transform:translate3d(0,-80px,0) scale(.96)}}
 @keyframes title-out{to{opacity:0;transform:translate3d(0,-40px,0) scale(.94)}}
 @keyframes grow{from{transform:scale(.72)}}
+/* iPad and phone: the larger laptop also settles to the middle of the screen as it grows. */
+@keyframes grow-sm{from{transform:translateY(0) scale(.72)}to{transform:translateY(var(--drop,0px)) scale(1)}}
 @keyframes fill{from{transform:scaleX(0)}}
 @keyframes settle{from{transform:scale(1.18)}}
 @keyframes wash{from{opacity:1}to{opacity:0}}
@@ -1057,7 +1063,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="wMv0P0IUmabmwgjpKjn2PQ==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="ivE7uQc36RX9AwejLIwm8g==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1159,7 +1165,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="wMv0P0IUmabmwgjpKjn2PQ==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="ivE7uQc36RX9AwejLIwm8g==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
 var L={auto:'Automatic',light:'Light',dark:'Dark'},N={auto:'light',light:'dark',dark:'auto'};
 function label(){var p=d.dataset.pref||'auto',t='Appearance: '+L[p]+' (click for '+L[N[p]]+')';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){try{localStorage.setItem('look',N[d.dataset.pref||'auto'])}catch(e){}applyLook();label()});label()})()</script>
