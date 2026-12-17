@@ -809,7 +809,7 @@ dialog.sheet .ic{margin:0 auto 16px}dialog.sheet h2{margin:0 0 4px;font-size:var
   }
 
   const box = document.getElementById('gjs');
-  const editor = grapesjs.init({
+  const editor = grapesjs.init({telemetry:false,
     container: '#gjs', height: '100%', width: 'auto', fromElement: false, storageManager: false,
     cssIcons: '/vendor/fa/css/font-awesome.min.css',   // local copy, no outside CDN
     // Columns show no extra padding, so the canvas matches the sent email exactly.

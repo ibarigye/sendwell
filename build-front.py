@@ -53,5 +53,36 @@ if(ok){f.reset();say('Request sent. Expect a reply by email.')}else say('The req
 s = s.replace('</body>', js, 1)
 left = re.findall(r'(?:href|src|action)="/[^"]*"', s)
 if left: sys.exit('Server links left: ' + ', '.join(left))
+foot = '<a href="signin.html">Sign In</a></nav>\n<p class="ffoot-tag">'
+if s.count(foot) != 1: sys.exit('Footer changed: privacy link not added')
+s = s.replace(foot, foot.replace('</nav>', '<a href="privacy.html">Privacy</a></nav>'))
 open('index.html', 'w').write(s)
+
+# The privacy page: same head, menu and footer as the front page. Keep it true to what the site really does.
+PRIVACY = [
+  ('What we collect', 'When you request a demo, we get your name, organisation, work email and message.'),
+  ('Why we collect it', 'Only to reply to you and arrange the demo. There is no mailing list, and we never sell your details.'),
+  ('Who handles it', 'Web3Forms delivers the form to our email inbox. GitHub hosts this website and may log visitors\u2019 internet addresses for security. These companies may handle data outside Rwanda.'),
+  ('How long we keep it', 'Up to 12 months after our last contact with you. Then we delete it.'),
+  ('Cookies', 'This site has no advertising or tracking cookies. Your browser only remembers display choices, such as light or dark.'),
+  ('Your rights', 'You can ask to see, correct or delete your details at any time. Send a message through the <a href="index.html#demo">demo form</a>.'),
+]
+h = s[:s.index('</head>')]
+h = re.sub(r'<title>.*?</title>', '<title>Privacy \u00b7 Sendwell</title>', h, count=1)
+h = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h)
+h = h.replace('<link rel="canonical" href="' + SITE + '">', '<link rel="canonical" href="' + SITE + 'privacy.html">')
+h = re.sub(r'(<meta name="description" content=")[^"]*', r'\1What Sendwell does with the details you send through this website.', h)
+h = re.sub(r'(<meta property="og:title" content=")[^"]*', '\\1Privacy \u00b7 Sendwell', h)
+h = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\1' + SITE + 'privacy.html', h)
+h += ('<style>.legal{max-width:720px;margin:0 auto;padding:64px 32px 96px}.legal h1{font-size:var(--fs-display);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}'
+      '.legal .lede{margin:0 0 40px;color:var(--text2);font-size:var(--fs-title3);line-height:1.4}.legal h2{font-size:var(--fs-title3);margin:32px 0 8px}'
+      '.legal p{font-size:var(--fs-headline);line-height:1.55;color:var(--text2);margin:0;text-wrap:pretty}.legal .date{margin-top:40px;font-size:var(--fs-footnote);color:var(--text3)}'
+      '@media (max-width:760px){.legal{padding:40px 20px 72px}.legal h1{font-size:var(--fs-large)}}</style>')
+home = lambda x: re.sub(r'href="#(?!main)', 'href="index.html#', x).replace('href="#main" aria-label', 'href="index.html" aria-label').replace('class="fmark" href="#main"', 'class="fmark" href="index.html"')
+top = home(s[s.index('<body'):s.index('<canvas class="plane3d"')])
+foot = home(s[s.index('<footer'):s.index('</footer>') + 9])
+body = ''.join('<h2>%s</h2><p>%s</p>' % x for x in PRIVACY)
+look = re.findall(r'<script[^>]*>(?:(?!</script>).)*data-look-toggle(?:(?!</script>).)*</script>', s[s.index('</footer>'):], flags=re.S)
+open('privacy.html', 'w').write(h + '</head>' + top + '<main id="main" class="legal"><h1>Privacy</h1><p class="lede">We use your details to reply to you, and nothing else.</p>' + body
+  + '<p class="date">Last updated 17 December 2026</p></main>' + foot + ''.join(look) + '</body></html>')
 print('index.html rebuilt')
