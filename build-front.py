@@ -7,7 +7,10 @@ base = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3100'
 s = urllib.request.urlopen(base + '/').read().decode('utf-8')
 for name in ('approve.jpg', 'ipad.webp', 'iphone.webp', 'macbook.webp', 'reader.jpg', 'team.jpg'):
     open('front/' + name, 'wb').write(urllib.request.urlopen(base + '/front/' + name).read())
-s = re.sub(r'src="/front/([^"?]+)\?v=[^"]*"', r'src="front/\1"', s)
+# Each picture carries a version from its own bytes, so a changed picture is never served from an old cache.
+import hashlib
+ver = lambda n: hashlib.sha256(open('front/' + n, 'rb').read()).hexdigest()[:8]
+s = re.sub(r'src="/front/([^"?]+)\?v=[^"]*"', lambda m: 'src="front/%s?v=%s"' % (m[1], ver(m[1])), s)
 s = s.replace('href="/favicon.svg"', 'href="favicon.svg"')
 SITE = 'https://gosendwell.com/'
 s = s.replace(base + '/front/share.jpg', SITE + 'share.jpg').replace(base + '/', SITE)
