@@ -591,14 +591,17 @@ dialog.sheet .ic{margin:0 auto 16px}dialog.sheet h2{margin:0 0 4px;font-size:var
 /* Toolbar icon buttons: appearance and menu */
 .icon-btn{width:38px;min-width:38px;padding:0!important}.icon-btn svg{width:20px;height:20px}
 .look-btn{width:44px;min-width:44px;min-height:44px}.look-float{position:fixed;top:16px;right:16px;z-index:5;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}
-@media (prefers-reduced-transparency:reduce){.look-float{background:var(--window)}}
+/* The way back to the landing page, opposite the appearance button. Narrow screens keep both above the window and let them scroll away. */
+.back-float{position:fixed;top:16px;left:16px;z-index:5;min-height:44px;padding:0 16px 0 8px;gap:4px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}.back-float svg{width:20px;height:20px;transform:scaleX(-1)}
+@media (max-width:1160px){.look-float,.back-float{position:absolute}.scene.center:has(~.look-float){padding-top:76px}}
+@media (prefers-reduced-transparency:reduce){.look-float,.back-float{background:var(--window)}}
 .look-ic{display:none}[data-theme=light] .look-ic-light,[data-theme=dark] .look-ic-dark{display:inline-flex}
 @media (min-width:861px){[data-menu=hidden] .tabbar{display:none}}
 @media (max-width:860px){.menu-btn{display:none}}
 /* Logos: both are rendered, the look shows the right one */
 [data-theme=light] .logo-dark,[data-theme=dark] .logo-light{display:none}
 </style><style>.sample-acct{display:grid;gap:4px;margin:0 0 20px;padding:14px 16px;border-radius:14px;background:rgba(10,132,255,.10);font-size:15px;line-height:1.4}.sample-acct b{font-size:13px;letter-spacing:0;color:#0a6fd8}.sample-acct code{font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;user-select:all;-webkit-user-select:all}.sample-acct .wide{margin-top:8px}</style></head>
-<body><div class="scene center">
+<body><a class="btn secondary back-float" href="index.html" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg><span>Home</span></a><div class="scene center">
 
 <div class="window-wrap">
 <main class="window signin">
