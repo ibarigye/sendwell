@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-look="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<script nonce="04fqrsrgTEMSNxHLzAYZuw==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -596,7 +596,10 @@ dialog.sheet .ic{margin:0 auto 16px}dialog.sheet h2{margin:0 0 4px;font-size:var
 /* Toolbar icon buttons: appearance and menu */
 .icon-btn{width:38px;min-width:38px;padding:0!important}.icon-btn svg{width:20px;height:20px}
 .look-btn{width:44px;min-width:44px;min-height:44px}.look-float{position:fixed;top:16px;right:16px;z-index:5;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}
-@media (prefers-reduced-transparency:reduce){.look-float{background:var(--window)}}
+/* The way back to the landing page, opposite the appearance button. Narrow screens keep both above the window and let them scroll away. */
+.back-float{position:fixed;top:16px;left:16px;z-index:5;min-height:44px;padding:0 16px 0 8px;gap:4px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--glass-edge),var(--lift-sm)}.back-float svg{width:20px;height:20px;transform:scaleX(-1)}
+@media (max-width:1160px){.look-float,.back-float{position:absolute}.scene.center:has(~.look-float){padding-top:76px}}
+@media (prefers-reduced-transparency:reduce){.look-float,.back-float{background:var(--window)}}
 .look-ic{display:none}[data-theme=light] .look-ic-light,[data-theme=dark] .look-ic-dark{display:inline-flex}
 @media (min-width:861px){[data-menu=hidden] .tabbar{display:none}}
 @media (max-width:860px){.menu-btn{display:none}}
@@ -697,13 +700,14 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 .mbp::after{left:3.5%;right:3.5%;top:96.6%;height:1.8%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.2) 55%,transparent);filter:blur(2px)}
 .mbp-photo{display:block;width:100%;height:auto;position:relative;z-index:1;pointer-events:none;user-select:none}
 /* The live screen sits behind the photo's see-through display. Measured from macbook.webp. */
-.mbp-screen{position:absolute;left:13.7%;top:2.45%;width:72.45%;height:67.6%;overflow:hidden;border-radius:1.1% 1.1% 0 0 / 1.7% 1.7% 0 0;background:#1462d6}
-.mbp-desk{position:absolute;left:0;top:0;width:1280px;height:820px;transform-origin:0 0;transform:scale(var(--s,.6));display:flex;align-items:center;justify-content:center;padding:80px 56px 40px;
+/* The photo's opening runs 13.67–86.2% across and 2.2–70.3% down. The screen tucks under the frame on every side so nothing shows through. */
+.mbp-screen{position:absolute;left:13.3%;top:1.8%;width:73.25%;height:68.7%;overflow:hidden;border-radius:1.1% 1.1% 0 0 / 1.7% 1.7% 0 0;background:#1462d6}
+.mbp-desk{position:absolute;left:0;top:0;width:1280px;height:836px;transform-origin:0 0;transform:scale(var(--s,.6));display:flex;align-items:center;justify-content:center;padding:80px 56px 40px;
   background:radial-gradient(70% 70% at 22% 12%,#7cc4ff,transparent 62%),radial-gradient(60% 60% at 86% 92%,#46d5f2,transparent 60%),linear-gradient(160deg,#2b8ef0,#1462d6 55%,#0f52c4)}
 .mbp-desk>.app-frame{width:100%}
-.mbp-menu{position:absolute;left:0;right:0;top:0;height:40px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;gap:24px;padding:0 24px;font:500 15px/1 -apple-system,system-ui,sans-serif;color:#fff}
+.mbp-menu{position:absolute;left:0;right:0;top:0;height:46px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;gap:24px;padding:6px 30px 0;font:500 15px/1 -apple-system,system-ui,sans-serif;color:#fff}
 .mbp-menu b{font-weight:700}.mbp-menu em{margin-left:auto;font-style:normal}
-.mbp-island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:84px;height:22px;border-radius:11px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mbp-island{position:absolute;left:50%;top:15px;transform:translateX(-50%);width:84px;height:22px;border-radius:11px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .mbp-island::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3a5a,#05070c 70%)}
 .mbp-desk .show-grid .mk-chart{height:300px}
 /* The laptop stays whole at every width: it only scales down. */
@@ -742,7 +746,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 .phone::after{content:"";position:absolute;inset:6% 9% 1%;border-radius:14%/7%;box-shadow:0 40px 80px rgba(0,20,70,.45);z-index:-1;pointer-events:none}
 .ph-photo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;user-select:none}
 /* Measured from iphone.webp; the photo's own Dynamic Island sits over the screen. */
-.ph-screen{position:absolute;left:6.2%;top:2.75%;width:84.9%;height:94.3%;border-radius:14.4%/6.7%;overflow:hidden;padding:56px 12px 12px;display:flex;flex-direction:column;text-align:left;background:radial-gradient(90% 55% at 25% 8%,rgba(120,190,255,.55),transparent 70%),radial-gradient(80% 50% at 85% 95%,rgba(47,214,240,.35),transparent 70%),linear-gradient(180deg,#0d2a5c,#0a1a3a)}
+.ph-screen{position:absolute;left:6%;top:2.6%;width:85.4%;height:94.6%;border-radius:14.4%/6.7%;overflow:hidden;padding:56px 12px 12px;display:flex;flex-direction:column;text-align:left;background:radial-gradient(90% 55% at 25% 8%,rgba(120,190,255,.55),transparent 70%),radial-gradient(80% 50% at 85% 95%,rgba(47,214,240,.35),transparent 70%),linear-gradient(180deg,#0d2a5c,#0a1a3a)}
 .ph-time{text-align:center;color:#fff}.ph-time span{display:block;font-size:var(--fs-subhead);font-weight:600;opacity:.9}.ph-time b{display:block;font:600 clamp(3rem,6svh,4rem)/1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em}
 .ph-notes{margin-top:auto;display:grid;gap:8px}
 .ph-note{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:24px;background:rgba(245,245,247,.78);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#1d1d1f;font-size:var(--fs-footnote);line-height:1.3}
@@ -1067,7 +1071,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="04fqrsrgTEMSNxHLzAYZuw==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1206,7 +1210,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="/dRow+Ahr2btRO1kkriH2g==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="04fqrsrgTEMSNxHLzAYZuw==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
 /* One tap always flips what you see, Light to Dark or Dark to Light, and remembers it on this device. */
 function next(){return d.dataset.theme==='dark'?'light':'dark'}
 function label(){var t=d.dataset.theme==='dark'?'Switch to Light Appearance':'Switch to Dark Appearance';b.setAttribute('aria-label',t);b.title=t}
