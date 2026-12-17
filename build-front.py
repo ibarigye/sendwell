@@ -32,7 +32,24 @@ LD = {"@context": "https://schema.org", "@graph": [
 import json
 head = '<link rel="canonical" href="' + SITE + '"><script type="application/ld+json">' + json.dumps(LD, separators=(',', ':')) + '</script>'
 s = s.replace('</title>', '</title>' + head, 1)
-js = '''<script>(function(){var f=document.querySelector('form[data-preview]');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var h=f.querySelector('.hint');h.textContent='This is a preview, so the request was not sent. Ask Ibari for a demo.';h.setAttribute('role','status')})})()</script></body>'''
+# Demo requests go to the owner's inbox through Web3Forms. FORM_CODE is the access key Web3Forms gives in place
+# of the address, so the address never appears on the page. Empty = the form says it can't send yet.
+FORM_CODE = '52335926-bb12-417a-a0d5-066e2724735b'
+s = s.replace('Only used to reply to you. No mailing list.', 'Only used to reply to you. No mailing list. Delivered by Web3Forms.')
+js = '''<script>(function(){var CODE='%s',f=document.querySelector('form[data-preview]');if(!f)return;
+var h=f.querySelector('.hint'),b=f.querySelector('button'),label=b.textContent,busy=false;h.setAttribute('role','status');
+function say(t){h.textContent=t}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+if(!CODE){say('Demo requests can\\u2019t be sent from this page yet. Please try again soon.');return}
+if(f.website.value){say('Request sent. Expect a reply by email.');return}
+busy=true;b.disabled=true;b.textContent='Sending\\u2026';say('Sending your request. This can take a moment.');
+var v=function(n){return f.elements[n].value.trim()},ok=false;
+var stop=new AbortController(),t=setTimeout(function(){stop.abort()},30000);
+fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({access_key:CODE,from_name:'Sendwell website',name:v('name'),organisation:v('company')||'Not given',email:v('email'),message:v('message')||'Not given',subject:'Sendwell demo request: '+(v('company')||v('name'))})})
+.then(function(r){return r.json()}).then(function(d){ok=d.success===true}).catch(function(){})
+.then(function(){clearTimeout(t);busy=false;b.disabled=false;b.textContent=label;
+if(ok){f.reset();say('Request sent. Expect a reply by email.')}else say('The request wasn\\u2019t confirmed as sent. Check your connection and try again.')})})})()</script></body>''' % FORM_CODE
 s = s.replace('</body>', js, 1)
 left = re.findall(r'(?:href|src|action)="/[^"]*"', s)
 if left: sys.exit('Server links left: ' + ', '.join(left))

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-look="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script nonce="0lToGsgOkKKowHTblvTrmw==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
+<script nonce="T0S7eCB9Jio13gMlzMFDBQ==">(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function pref(){try{return localStorage.getItem('look')||d.dataset.look}catch(e){return d.dataset.look}}
 window.applyLook=function(){var p=pref();d.dataset.pref=p;d.dataset.theme=p==='dark'||(p==='auto'&&m.matches)?'dark':p==='light'||p==='auto'?'light':d.dataset.theme;
 var t=document.querySelector('meta[name=theme-color]');if(t)t.content=d.dataset.theme==='dark'?'#1d2b3f':'#eef1f6'};
@@ -1063,7 +1063,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <label for="d-message">What would you like to see? (optional)</label><textarea id="d-message" name="message" maxlength="1000"></textarea>
 <div class="hp" aria-hidden="true"><label for="d-website">Website</label><input id="d-website" name="website" tabindex="-1" autocomplete="off"></div>
 <button>Request a Demo</button>
-<p class="hint">Only used to reply to you. No mailing list.</p></form>
+<p class="hint">Only used to reply to you. No mailing list. Delivered by Web3Forms.</p></form>
 </div></div></section>
 </main>
 <a class="fbuy" href="#demo"><span>See it with your own logo</span><b>Request a Demo</b></a>
@@ -1071,7 +1071,7 @@ body.front :is(h1,h2,h3){text-wrap:balance}body.front :is(p,li,figcaption span,s
 <nav aria-label="Footer"><a href="#features">Features</a><a href="#demo">Request a Demo</a><a href="signin.html">Sign In</a></nav>
 <p class="ffoot-tag">Bulk email from your own servers, for banks and other large senders.</p>
 <div class="ffoot-base"><small>© 2026 Sendwell</small></div></div></footer>
-<script nonce="0lToGsgOkKKowHTblvTrmw==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
+<script nonce="T0S7eCB9Jio13gMlzMFDBQ==">(function(){if(!window.ResizeObserver)return;document.querySelectorAll('[data-dw]').forEach(function(sc){new ResizeObserver(function(){sc.style.setProperty('--s',(sc.clientWidth/+sc.dataset.dw).toFixed(4))}).observe(sc)})})();(function(){var t=document.querySelector('.hl-track');if(!t)return;var ps=document.querySelectorAll('[data-paddle]');
 function step(){var a=t.querySelector('.hl-tile');return a?a.offsetWidth+20:t.clientWidth}
 function upd(){ps[0].disabled=t.scrollLeft<8;ps[1].disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-8}
 ps.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.paddle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
@@ -1210,10 +1210,23 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-scene]').forEach(function(b){b.addEventListener('click',function(){
 art.className=art.className.replace(/scene-\S+/,'scene-'+b.dataset.scene);
 if(art.animate&&!calm.matches)art.animate([{opacity:.35,filter:'saturate(1.4)'},{opacity:1,filter:'none'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="0lToGsgOkKKowHTblvTrmw==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
+document.querySelectorAll('[data-scene]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})})()</script><script nonce="T0S7eCB9Jio13gMlzMFDBQ==">(function(){var d=document.documentElement,b=document.querySelector('[data-look-toggle]');if(!b)return;
 /* One tap always flips what you see, Light to Dark or Dark to Light, and remembers it on this device. */
 function next(){return d.dataset.theme==='dark'?'light':'dark'}
 function label(){var t=d.dataset.theme==='dark'?'Switch to Light Appearance':'Switch to Dark Appearance';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){try{localStorage.setItem('look',next())}catch(e){}applyLook();label()});
 new MutationObserver(label).observe(d,{attributes:true,attributeFilter:['data-theme']});label()})()</script>
-<script>(function(){var f=document.querySelector('form[data-preview]');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var h=f.querySelector('.hint');h.textContent='This is a preview, so the request was not sent. Ask Ibari for a demo.';h.setAttribute('role','status')})})()</script></body></html>
+<script>(function(){var CODE='52335926-bb12-417a-a0d5-066e2724735b',f=document.querySelector('form[data-preview]');if(!f)return;
+var h=f.querySelector('.hint'),b=f.querySelector('button'),label=b.textContent,busy=false;h.setAttribute('role','status');
+function say(t){h.textContent=t}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+if(!CODE){say('Demo requests can\u2019t be sent from this page yet. Please try again soon.');return}
+if(f.website.value){say('Request sent. Expect a reply by email.');return}
+busy=true;b.disabled=true;b.textContent='Sending\u2026';say('Sending your request. This can take a moment.');
+var v=function(n){return f.elements[n].value.trim()},ok=false;
+var stop=new AbortController(),t=setTimeout(function(){stop.abort()},30000);
+fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({access_key:CODE,from_name:'Sendwell website',name:v('name'),organisation:v('company')||'Not given',email:v('email'),message:v('message')||'Not given',subject:'Sendwell demo request: '+(v('company')||v('name'))})})
+.then(function(r){return r.json()}).then(function(d){ok=d.success===true}).catch(function(){})
+.then(function(){clearTimeout(t);busy=false;b.disabled=false;b.textContent=label;
+if(ok){f.reset();say('Request sent. Expect a reply by email.')}else say('The request wasn\u2019t confirmed as sent. Check your connection and try again.')})})})()</script></body></html>
